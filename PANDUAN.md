@@ -1,0 +1,44 @@
+# Sekolah Digital Kirana: Panduan
+
+Isi folder: `index.html` (aplikasi), `config.js` (sambungan database), `schema.sql` (database + RLS + Storage), `pembaruan.sql` (khusus jika sudah pernah menjalankan schema.sql lama), `create-user.ts` (fungsi pembuat akun), `manifest.json`, `sw.js`, ikon.
+
+## 1. Menjalankan
+**Mode demo:** biarkan `config.js` kosong. Akun: admin/admin123, guru1/guru123, siswa1/siswa123. Data hanya tersimpan di HP itu.
+Pemasangan PWA, kamera, dan cetak butuh alamat **https**. Gunakan GitHub Pages (Settings > Pages > Deploy from a branch > main > / (root)) atau Netlify.
+
+## 2. Memasang di Android
+Buka alamat aplikasi di Chrome, menu titik tiga, **Instal aplikasi**. Izinkan kamera saat memakai Absen atau Scanner.
+
+## 3. Menghubungkan database (Supabase)
+1. Buat project di supabase.com.
+2. **SQL Editor**: tempel seluruh `schema.sql`, Run. (Sudah pernah menjalankan versi lama? Jalankan `pembaruan.sql` saja.)
+3. **Project Settings > API**: salin Project URL dan kunci *anon public* ke `config.js`. Jangan pakai `service_role`.
+4. **Authentication > Providers > Email**: matikan "Confirm email".
+5. Unggah ulang `config.js` ke hosting.
+
+## 4. Akun admin pertama
+1. **Authentication > Users > Add user**: email `admin@kirana.id`, password kuat, centang Auto Confirm.
+2. SQL Editor: `insert into profiles select id,'admin','admin','Administrator' from auth.users where email='admin@kirana.id';`
+3. Login dengan username `admin`.
+
+## 5. Akun guru dan siswa dari dalam aplikasi
+Pasang sekali fungsi pembuat akun:
+1. Supabase: **Edge Functions > Deploy a new function > Via Editor**. Nama: `create-user`.
+2. Tempel isi `create-user.ts`, lalu Deploy.
+Setelah itu, admin cukup membuka **Data Guru / Data Siswa > Tambah**, mengisi nama, **username**, dan **password**. Akun login dibuat otomatis. Mengubah nama atau mengisi password baru juga memperbarui akun, dan menghapus data menghapus akunnya.
+Catatan: jika nama siswa diubah, data lama (SPP, nilai) yang tersimpan dengan nama lama tidak ikut berubah.
+
+## 6. Logo dan nama sekolah
+Login admin, menu **Pengaturan**: nama, logo, alamat, kepala sekolah, tahun ajaran, jam, kelas, WhatsApp, komentar blog.
+
+## 7. Fitur baru
+- **Cetak:** tombol Cetak ada di detail data (slip gaji, bukti SPP, dll), Log Absen, Rekap, dan **Rapor** (Akademik > Nilai Siswa > Rapor). Di layar cetak HP pilih Simpan sebagai PDF.
+- **Kartu QR:** menu Kartu QR (admin dan guru) menampilkan QR berisi username. Cetak, bagikan, lalu pindai dengan menu Scanner. Butuh internet saat pertama membuka menu ini.
+- **Foto:** di mode Supabase foto diunggah ke Storage. Tautannya acak tapi bisa dibuka siapa pun yang tahu tautannya, jadi jangan unggah dokumen yang sangat rahasia.
+- **Agenda:** tombol Kalender, serta banner pengingat agenda hari ini dan besok di menu utama.
+- **Komentar blog:** aktifkan di Pengaturan.
+
+## Batasan
+- Pemindaian QR hanya di browser yang mendukung BarcodeDetector (Chrome Android terbaru). Ada input kode manual.
+- Pengingat agenda berupa banner saat aplikasi dibuka, bukan notifikasi di luar aplikasi.
+- Perubahan pengguna lain terlihat setelah halaman diperbarui.
