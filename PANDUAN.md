@@ -14,7 +14,7 @@ Buka alamat aplikasi di Chrome, menu titik tiga, **Instal aplikasi**. Izinkan ka
 2. **SQL Editor**: tempel seluruh `schema.sql`, Run. (Sudah pernah menjalankan versi lama? Jalankan `pembaruan.sql` saja.)
 3. **Project Settings > API**: salin Project URL dan kunci *anon public* ke `config.js`. Jangan pakai `service_role`.
 4. **Authentication > Providers > Email**: matikan "Confirm email".
-5. Unggah ulang `config.js` ke hosting.
+5. Cara termudah: buka aplikasi, di halaman login ketuk **⚙️ Pengaturan sinkron**, tempel Project URL dan kunci anon, lalu **Simpan dan hubungkan**. (Alternatif: isi `config.js` lalu unggah ulang.) Pengaturan ini tersimpan per HP, jadi lakukan di setiap HP, atau isi `config.js` supaya berlaku untuk semua.
 
 ## 4. Akun admin pertama
 1. **Authentication > Users > Add user**: email `admin@kirana.id`, password kuat, centang Auto Confirm.
