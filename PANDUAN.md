@@ -1,6 +1,6 @@
 # Sekolah Digital Kirana: Panduan
 
-Isi folder: `index.html` (aplikasi), `config.js` (sambungan database), `schema.sql` (database + RLS + Storage), `pembaruan.sql` (khusus jika sudah pernah menjalankan schema.sql lama), `create-user.ts` (fungsi pembuat akun), `manifest.json`, `sw.js`, ikon.
+Isi folder: `index.html` (aplikasi), `config.js` (sambungan database), `schema.sql` (database + RLS + Storage), `pembaruan.sql` (khusus jika sudah pernah menjalankan schema.sql lama), `akun.sql` (pembuat akun guru/siswa), `manifest.json`, `sw.js`, ikon.
 
 ## 1. Menjalankan
 **Mode demo:** biarkan `config.js` kosong. Akun: admin/admin123, guru1/guru123, siswa1/siswa123. Data hanya tersimpan di HP itu.
@@ -22,10 +22,8 @@ Buka alamat aplikasi di Chrome, menu titik tiga, **Instal aplikasi**. Izinkan ka
 3. Login dengan username `admin`.
 
 ## 5. Akun guru dan siswa dari dalam aplikasi
-Pasang sekali fungsi pembuat akun:
-1. Supabase: **Edge Functions > Deploy a new function > Via Editor**. Nama: `create-user`.
-2. Tempel isi `create-user.ts`, lalu Deploy.
-Setelah itu, admin cukup membuka **Data Guru / Data Siswa > Tambah**, mengisi nama, **username**, dan **password**. Akun login dibuat otomatis. Mengubah nama atau mengisi password baru juga memperbarui akun, dan menghapus data menghapus akunnya.
+Jalankan sekali `akun.sql` di SQL Editor (tempel seluruh isinya, Run). Setelah itu admin cukup membuka **Data Guru / Data Siswa > Tambah**, mengisi nama, **username**, dan **password**. Akun login dibuat otomatis. Mengubah nama atau mengisi password baru juga memperbarui akun, dan menghapus data menghapus akunnya.
+Jika akun gagal dibuat dengan pesan error, buat manual: Authentication > Users > Add user (email `username@kirana.id`, Auto Confirm), lalu jalankan `select kirana_link('username','guru','Nama Persis');`.
 Catatan: jika nama siswa diubah, data lama (SPP, nilai) yang tersimpan dengan nama lama tidak ikut berubah.
 
 ## 6. Logo dan nama sekolah
