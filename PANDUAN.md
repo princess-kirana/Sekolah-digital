@@ -26,8 +26,12 @@ Jalankan sekali `akun.sql` di SQL Editor (tempel seluruh isinya, Run). Setelah i
 Jika akun gagal dibuat dengan pesan error, buat manual: Authentication > Users > Add user (email `username@kirana.id`, Auto Confirm), lalu jalankan `select kirana_link('username','guru','Nama Persis');`.
 Catatan: jika nama siswa diubah, data lama (SPP, nilai) yang tersimpan dengan nama lama tidak ikut berubah.
 
-## 6. Logo dan nama sekolah
-Login admin, menu **Pengaturan**: nama, logo, alamat, kepala sekolah, tahun ajaran, jam, kelas, WhatsApp, komentar blog.
+## 6. Pengaturan sekolah, jenjang, dan kelas
+Login admin, menu **Pengaturan**:
+- **Jenjang sekolah:** SD (kelas 1 sampai 6), SLTP (kelas 7 sampai 9), atau SMA/SMK (kelas 10 sampai 12).
+- **Rombel per tingkat:** dari "A saja" sampai "A sampai E". Contoh SD dengan A sampai E menghasilkan 1 A, 1 B, ... 6 E (30 kelas).
+- **Kelas tambahan atau jurusan:** ketik dipisah koma, misalnya `10 TKJ 1, 11 IPA 2`.
+Daftar kelas ini dipakai di Data Siswa, Pelanggaran, Absen Siswa, Akademik, dan Jadwal. Di bagian yang sama ada nama sekolah, logo, alamat, kepala sekolah, tahun ajaran, semester, jam masuk dan pulang, WhatsApp, dan komentar blog.
 
 ## 7. Fitur baru
 - **Cetak:** tombol Cetak ada di detail data (slip gaji, bukti SPP, dll), Log Absen, Rekap, dan **Rapor** (Akademik > Nilai Siswa > Rapor). Di layar cetak HP pilih Simpan sebagai PDF.
