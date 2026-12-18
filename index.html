@@ -66,7 +66,7 @@ const KEY='kirana_demo_v1';let DB,S={u:null,stack:[],img:{}};
 try{const c=JSON.parse(localStorage.getItem('kirana_cfg')||'null');if(c&&c.url&&c.key&&!(window.KIRANA&&KIRANA.url))window.KIRANA={url:c.url,key:c.key}}catch(e){}
 const SB={on:!!(window.KIRANA&&KIRANA.url&&KIRANA.key),tok:'',snap:{}};
 const sbH=()=>({apikey:KIRANA.key,Authorization:'Bearer '+(SB.tok||KIRANA.key),'Content-Type':'application/json'});
-async function sbq(p,o){const r=await fetch(KIRANA.url+p,{headers:sbH(),...o});if(!r.ok)throw new Error((await r.text()).slice(0,140));return r.status==204?null:r.json()}
+async function sbq(p,o){const r=await fetch(KIRANA.url+p,{headers:sbH(),...o});if(!r.ok)throw new Error((await r.text()).slice(0,140));const tx=await r.text();return tx?JSON.parse(tx):null}
 const refOf=r=>r.siswa||r.guru||r.penulis||r.nm||r.nama||'';
 function flat(){const m={};for(const k in DB.t)DB.t[k].forEach(r=>m[k+'|'+r.id]=r);DB.log.forEach(r=>m['log|'+r.id]=r);m['cfg|cfg']={...DB.cfg};return m}
 const snapOf=m=>Object.fromEntries(Object.entries(m).map(([k,v])=>[k,JSON.stringify(v)]));
