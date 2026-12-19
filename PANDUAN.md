@@ -1,6 +1,6 @@
 # Sekolah Digital Kirana: Panduan
 
-Isi folder: `index.html` (aplikasi), `config.js` (sambungan database), `schema.sql` (database + RLS + Storage), `pembaruan.sql` (khusus jika sudah pernah menjalankan schema.sql lama), `akun.sql` (pembuat akun guru/siswa), `manifest.json`, `sw.js`, ikon.
+Isi folder: `index.html` (aplikasi), `config.js` (sambungan database), `schema.sql` (database + RLS + Storage, untuk pemasangan baru), `pembaruan2.sql` dan `pembaruan3.sql` (khusus jika schema.sql lama sudah pernah dijalankan), `jadwal_cadangan.sql`, `akun.sql` (pembuat akun guru/siswa), `manifest.json`, `sw.js`, ikon.
 
 ## 1. Menjalankan
 **Mode demo:** biarkan `config.js` kosong. Akun: admin/admin123, guru1/guru123, siswa1/siswa123. Data hanya tersimpan di HP itu.
@@ -44,3 +44,22 @@ Daftar kelas ini dipakai di Data Siswa, Pelanggaran, Absen Siswa, Akademik, dan 
 - Pemindaian QR hanya di browser yang mendukung BarcodeDetector (Chrome Android terbaru). Ada input kode manual.
 - Pengingat agenda berupa banner saat aplikasi dibuka, bukan notifikasi di luar aplikasi.
 - Perubahan pengguna lain terlihat setelah halaman diperbarui.
+
+## 8. Versi 01: fitur baru
+- **Layar pembuka dan logo:** logo muncul saat aplikasi dibuka, dan menjadi ikon di layar utama HP. Untuk mengganti, timpa `logo.jpg`, `icon-192.png`, dan `icon-512.png`.
+- **Tentang:** menampilkan "Dibuat oleh KIRANA CANTIK" dan nomor versi, serta tombol Kritik dan saran via WhatsApp. Setiap pembaruan, nomor versi dinaikkan.
+- **Info Sekolah:** NPSN, akreditasi, alamat, kontak, visi, misi. Admin mengisinya di Pengaturan.
+- **Tautan Web:** admin menambah link seperti Dinas Pendidikan. Semua pengguna bisa membukanya.
+- **Grup WhatsApp:** admin menambah tautan undangan grup guru, grup murid, dan lainnya.
+- **Tulisan berjalan:** dua teks yang bisa diedit admin di Pengaturan, satu untuk halaman login dan satu untuk setelah login.
+- **Kelas (chat):** grup obrolan per kelas. Siswa hanya masuk ke kelasnya sendiri, guru dan admin bisa masuk ke semua kelas.
+
+Pembaruan database: jika `schema.sql` lama sudah pernah dijalankan, jalankan `pembaruan2.sql` satu kali di SQL Editor.
+Catatan: teks halaman login (nama sekolah, alamat, tulisan berjalan) bisa dibaca tanpa login. Jangan menulis hal rahasia di sana.
+
+## 9. Versi 02: lokasi absen, notifikasi, cadangan
+- **Lokasi Absen (admin):** menu Lokasi Absen. Berdiri di sekolah, ketuk "Pakai lokasi saya sekarang", atur radius, pilih Ya, Simpan. Absen masuk dan pulang lalu hanya bisa dalam radius itu. Izin dan sakit tidak butuh lokasi. Scanner QR tidak memeriksa lokasi. Aplikasi pemalsu GPS masih bisa mengelabui pemeriksaan ini; jarak saat absen masuk dicatat di Log Absen untuk ditinjau.
+- **Notifikasi:** ikon lonceng di pojok kanan atas menampilkan berita, informasi, agenda, tagihan SPP, catatan pelanggaran, dan pesan kelas yang baru. Ketuk "Aktifkan notifikasi HP" agar muncul sebagai pemberitahuan di HP. Pemberitahuan hanya muncul saat aplikasi masih berjalan di latar belakang. Jika aplikasi ditutup penuh, info baru tampil saat aplikasi dibuka lagi. Pemberitahuan penuh saat aplikasi tertutup butuh server push terpisah.
+- **Cadangan (admin):** menu Cadangan. (1) Unduh file cadangan tiap minggu dan simpan di Google Drive. (2) Salinan otomatis di server tiap tengah malam, disimpan 14 hari, bisa dipulihkan dari menu yang sama. Akun login (guru dan siswa) tidak ikut di cadangan data; jika project hilang total, buat ulang akun lewat Data Guru atau Data Siswa.
+- **Pasang cadangan server:** jalankan `pembaruan3.sql`, lalu `jadwal_cadangan.sql` di SQL Editor Supabase. Jika `jadwal_cadangan.sql` gagal, aktifkan dulu ekstensi pg_cron di Database > Extensions.
+- **Perbaikan data besar:** aplikasi kini membaca data per 1.000 baris, sehingga data yang lebih banyak tidak lagi terpotong.
