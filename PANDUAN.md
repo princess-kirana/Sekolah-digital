@@ -63,3 +63,12 @@ Catatan: teks halaman login (nama sekolah, alamat, tulisan berjalan) bisa dibaca
 - **Cadangan (admin):** menu Cadangan. (1) Unduh file cadangan tiap minggu dan simpan di Google Drive. (2) Salinan otomatis di server tiap tengah malam, disimpan 14 hari, bisa dipulihkan dari menu yang sama. Akun login (guru dan siswa) tidak ikut di cadangan data; jika project hilang total, buat ulang akun lewat Data Guru atau Data Siswa.
 - **Pasang cadangan server:** jalankan `pembaruan3.sql`, lalu `jadwal_cadangan.sql` di SQL Editor Supabase. Jika `jadwal_cadangan.sql` gagal, aktifkan dulu ekstensi pg_cron di Database > Extensions.
 - **Perbaikan data besar:** aplikasi kini membaca data per 1.000 baris, sehingga data yang lebih banyak tidak lagi terpotong.
+
+## 10. Versi 03: kalender, QR, pengelola, bendera, pentas seni
+- **Mengubah tulisan berjalan:** Pengaturan, gulir ke bawah. Kolom "Tulisan berjalan di halaman login" tampil sebelum login, dan kolom "Tulisan berjalan info penting setelah login" tampil di halaman utama. Kosongkan kolom untuk mematikan, lalu Simpan.
+- **Kalender Sekolah:** dua bulan per halaman, dengan gambar di atasnya. Admin menekan "Ganti gambar halaman ini". Libur dan kegiatan diambil dari menu Agenda: pilih Jenis "Libur" agar tanggal berwarna merah, dan isi "Sampai tanggal" untuk libur beberapa hari. Tombol Cetak menyimpan halaman sebagai PDF.
+- **Kartu QR:** tampil satu kartu per layar. Pilih orangnya, lalu "Bagikan" (membuka daftar aplikasi, pilih WhatsApp) atau "Simpan gambar". Siswa melihat kartu miliknya sendiri lewat menu Kartu QR Saya.
+- **Pengelola Aplikasi:** biodata lengkap orang yang menjalankan aplikasi. Hanya admin yang bisa mengisi, semua pengguna bisa melihat dan menghubungi lewat WhatsApp.
+- **Bendera Merah Putih:** di halaman utama. Atur hari (Senin saja, Senin sampai Jumat, atau Setiap hari) dan jam pengibaran di Pengaturan. Bendera naik pada jam itu dan turun pada jam pulang sekolah. Waktunya mengikuti jam di HP.
+- **Pentas Seni:** kategori diatur admin di Pengaturan (contoh: Menggambar, Menyanyi, Menari). Siswa menambah karya sendiri dengan foto dan tautan video. Guru dan admin mengisi juara.
+- **Pembaruan database:** jalankan `pembaruan4.sql` satu kali agar Kalender, Pengelola, dan Pentas Seni bisa dipakai oleh semua peran.
