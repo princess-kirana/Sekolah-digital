@@ -72,3 +72,14 @@ Catatan: teks halaman login (nama sekolah, alamat, tulisan berjalan) bisa dibaca
 - **Bendera Merah Putih:** di halaman utama. Atur hari (Senin saja, Senin sampai Jumat, atau Setiap hari) dan jam pengibaran di Pengaturan. Bendera naik pada jam itu dan turun pada jam pulang sekolah. Waktunya mengikuti jam di HP.
 - **Pentas Seni:** kategori diatur admin di Pengaturan (contoh: Menggambar, Menyanyi, Menari). Siswa menambah karya sendiri dengan foto dan tautan video. Guru dan admin mengisi juara.
 - **Pembaruan database:** jalankan `pembaruan4.sql` satu kali agar Kalender, Pengelola, dan Pentas Seni bisa dipakai oleh semua peran.
+
+## 11. Versi 04: kantin, klinik UKS, dan unduh APK
+- **Kantin:** menu Kantin berisi Daftar Menu (nama, harga, stok, foto) dan Pesanan. Siswa atau guru membuka satu menu lalu mengetuk "Pesan menu ini". Petugas (admin atau guru) mengubah status pesanan: Menunggu, Diproses, Siap diambil, Selesai, Batal. Tombol Rekap menampilkan jumlah terjual. Stok tidak berkurang otomatis, jadi petugas mengubah stok di Daftar Menu. Jam buka dan pengelola diisi di Pengaturan.
+- **Klinik UKS:** menu Klinik UKS berisi Kunjungan UKS, Data Kesehatan Siswa, dan Stok Obat (stok obat hanya untuk admin dan guru). Siswa hanya melihat riwayat dan data kesehatan miliknya sendiri. Di detail kunjungan ada tombol untuk mengabari orang tua lewat WhatsApp (memakai nomor HP orang tua di Data Siswa). Petugas, nomor WhatsApp, dan jam layanan UKS diisi di Pengaturan. Data kesehatan bersifat sensitif: batasi akun guru hanya untuk orang yang berhak.
+- **Tombol unduh APK:** tombol muncul di halaman login dan menu Tentang. Aplikasi ini belum menyertakan file APK, jadi tombolnya baru bekerja setelah Anda membuat APK dan mengisi tautannya:
+  1. Pastikan aplikasi sudah tayang di alamat https (misalnya GitHub Pages).
+  2. Buka pwabuilder.com di browser, tempel alamat aplikasi, lalu ikuti langkah sampai opsi paket Android. Pilih paket untuk dipasang langsung (APK), lalu unduh hasilnya. Tampilan situs itu bisa berubah.
+  3. Simpan file kunci (keystore) yang ikut terunduh di tempat aman. Kunci itu dibutuhkan untuk memperbarui APK nanti.
+  4. Di GitHub buka repo Anda, pilih Releases, Draft a new release, lampirkan file APK, lalu Publish.
+  5. Salin tautan file APK di halaman release itu, buka Pengaturan di aplikasi, tempel di kolom "Tautan unduh APK", lalu Simpan.
+  APK dari PWABuilder membungkus situs yang sama, jadi pembaruan aplikasi tetap lewat GitHub Pages. HP yang memasang APK perlu mengizinkan "instal dari sumber tidak dikenal".
