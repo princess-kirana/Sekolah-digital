@@ -83,3 +83,6 @@ Catatan: teks halaman login (nama sekolah, alamat, tulisan berjalan) bisa dibaca
   4. Di GitHub buka repo Anda, pilih Releases, Draft a new release, lampirkan file APK, lalu Publish.
   5. Salin tautan file APK di halaman release itu, buka Pengaturan di aplikasi, tempel di kolom "Tautan unduh APK", lalu Simpan.
   APK dari PWABuilder membungkus situs yang sama, jadi pembaruan aplikasi tetap lewat GitHub Pages. HP yang memasang APK perlu mengizinkan "instal dari sumber tidak dikenal".
+
+## 12. Catatan keamanan hak akses
+Versi ini mencabut hak bawaan Supabase yang tidak diperlukan (misalnya hak hapus lewat daftar orang `people_public`, dan akses pengguna anonim ke tabel profil). Jika Anda sudah punya project lama, jalankan `pembaruan_semua.sql` sekali lagi agar pengamanan ini ikut terpasang.
